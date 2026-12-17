@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { obfuscate } from 'javascript-obfuscator';
+import JavaScriptObfuscator from 'javascript-obfuscator';
 
 function obfuscateProductionChunks() {
   return {
@@ -9,7 +9,7 @@ function obfuscateProductionChunks() {
     generateBundle(_options, bundle) {
       for (const output of Object.values(bundle)) {
         if (output.type !== 'chunk' || !output.fileName.endsWith('.js')) continue;
-        const result = obfuscate(output.code, {
+        const result = JavaScriptObfuscator.obfuscate(output.code, {
           compact: true,
           identifierNamesGenerator: 'hexadecimal',
           renameGlobals: false,
